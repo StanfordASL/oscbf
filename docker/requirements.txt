@@ -1,0 +1,11 @@
+jax==0.4.30
+jaxlib==0.4.30
+cbfpy==0.0.1
+qpax==0.1.4
+numpy==1.26.4
+scipy==1.14.1
+pybullet==3.2.7
+matplotlib==3.9.4
+networkx==3.4.2
+lxml==5.3.0
+trimesh==4.5.3

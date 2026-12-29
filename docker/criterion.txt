@@ -1,0 +1,36 @@
+Pass criterion, written 2026-12-28 19:34 CET, before the first scored run.
+
+Barrier values are recomputed from the logged PyBullet joint states with our own
+forward kinematics (URDF read with ElementTree, numpy) and the authors' 21 spheres.
+Tolerance (discrete time, soft QP constraints): 1 mm, 1 mrad, 1e-4 in manipulability.
+Strictly negative values are reported too. Trajectories in A and C are OURS (the
+teleoperated ones are not in the repository); B uses the authors' trajectory.
+"Control" = same run with the safety filter replaced by the nominal command.
+
+A (Sec. V-B) multiple_safety_conditions.py, authors' step 1/240 s, torque control
+  and our velocity version:
+  A1 all five constraints together: min h >= -tolerance.
+  A2 each constraint group alone: min h >= -tolerance, and the run really reaches
+     the boundary: min h <= 0.01 (manipulability <= 0.005 above the limit).
+  A3 control: each group alone is violated beyond the tolerance (joint limits:
+     h <= 0, because PyBullet itself stops the joints at the limit).
+B (Sec. V-D, Fig. 5) dynamic_motion.py as is, 10 s at 1 kHz:
+  B1 torque and velocity control: min h >= -1 mm.
+  B2 max distance to the straight line y=0, z=0.45 after two periods (2.51 s):
+     velocity control at least 2 times that of torque control.
+  B3 control: goes more than 5 cm out of the box.
+C (Sec. V-C) cluttered_tabletop.py, 0/10/20/50 bodies, seeds 0-9, torque and velocity,
+  10 s at the authors' 1/240 s. Seeds that start in collision are excluded and listed.
+  C1 min h >= -1 mm in every run. C2 control: at least 90 % of the runs with 10 or
+  more bodies penetrate by more than 1 cm.
+D speed (Table II, Fig. 4), i7-7700T with 2 CPUs instead of i7-1360P; JIT excluded;
+  authors' random states; 10000 calls (Fig. 4: 2000), three repetitions, median:
+  D1 order: mean frequency falls from 21 to 126 to 168 constraints, and velocity
+     control is faster than torque control in every row of Table II.
+  D2 the ratio 168 constraints / 6 constraints is within a factor 1.5 of the paper's
+     (velocity 0.341, torque 0.410).
+  D3 over 1 kHz mean with 168 constraints (both), and with 420 constraints (torque);
+     over 100 Hz with 1071 constraints (velocity).
+  Absolute kHz are reported with the load, not judged.
+Label: success if A, B, C and D pass; partial if the method runs and any part fails.
+The hardware experiments cannot be tested.
