@@ -117,7 +117,7 @@ The logged joint states were scored again with separate code (standard Franka DH
 
 2026-12-29, second computer (Intel i7-11700KF, 2 CPUs for the container, other programs running, load average 2 to 24 on 16 threads). Commit 6082329 is still the head of `main`. Same criterion, no changes.
 
-**Default demo**: same values as before, `[demo] RESULT: FAIL` because of B1 (1 minute 47 seconds). **`all`**: 46 minutes. All simulated values agree with the tables above, except the velocity runs with 50 bodies: -14.5 instead of -15.9 mm, again beyond 1 mm in 10 of 10 scenes. A2, B1 and C1 fail, and D3 passes here.
+**Default demo**: same values as before, `[demo] RESULT: FAIL` because of B1 (1 minute 47 seconds). **`all`**: 46 minutes. The simulated values with the filter agree with the tables above, except the velocity runs with 50 bodies: -14.5 instead of -15.9 mm, again beyond 1 mm in 10 of 10 scenes. Without the filter, two torque runs differ: 0.52 instead of 0.55 m outside with all five constraints, and 282 instead of 306 mm in the fast motion. The clutter runs at 1 kHz were not repeated. A2, B1 and C1 fail, and D3 passes here.
 
 Mean frequency in kHz (5th percentile), median of three repetitions, load average 9 to 19:
 
@@ -154,3 +154,5 @@ Mean frequency in kHz (5th percentile), median of three repetitions, load averag
 A run with penalty 1e6 was started and stopped by us before it finished, to save time.
 
 **Changes after the first version of the files**: qpax is fixed to 0.1.4 (the version that was installed before), `check_relaxation.py` and the mode `relax` are new.
+
+**Final test**, from a fresh clone of this branch: the image builds, the default demo gives the same values in 2 minutes 16 seconds (`RESULT: FAIL` because of B1), and `relax` gives the released, 300-iteration, hard and ideal-joint rows of the last table again in 21 minutes. After it only this log was changed.
